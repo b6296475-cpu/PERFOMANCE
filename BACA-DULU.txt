@@ -1,0 +1,77 @@
+==============================================================
+  PERFOMANCE v1.0.0 - Manajer Performa PC untuk Windows
+  Paket siap pakai - tidak perlu instalasi, tidak perlu build
+==============================================================
+
+PERSYARATAN
+-----------
+- Windows 10 / 11 64-bit
+- Tidak perlu hak Administrator untuk pemakaian biasa
+  (hanya bila ingin menyentuh proses SYSTEM, lihat README di GitHub)
+
+LANGKAH PERTAMA
+---------------
+1. Ekstrak SELURUH isi ZIP ini ke satu folder permanen,
+   misalnya:  C:\Tools\PERFOMANCE\
+   Jangan jalankan langsung dari dalam ZIP atau folder Downloads.
+
+2. Klik dua kali file sesuai kebutuhan:
+
+   MONITOR.bat
+       Memantau kondisi PC secara langsung: CPU, RAM, disk,
+       network, dan daftar proses teratas. Tampilan diperbarui
+       tiap 2 detik. Berhenti dengan Ctrl+C.
+
+   START_AGENT.bat
+       Menjalankan AGENT optimasi otomatis di LATAR BELAKANG,
+       tanpa jendela, tanpa mengganggu pekerjaan Anda:
+       - membersihkan RAM otomatis saat pemakaian melewati 80%
+       - menurunkan prioritas proses berat yang sedang tidak
+         dipakai, lalu memulihkannya saat dipakai lagi
+       - mencatat semua aksi ke file log CSV
+       AMAN: tidak pernah mematikan proses, tidak menyentuh
+       proses inti Windows, antivirus, maupun aplikasi yang
+       sedang Anda gunakan.
+
+   STOP_AGENT.bat
+       Menghentikan agent yang berjalan di latar belakang.
+
+3. Agar agent ikut berjalan OTOMATIS setiap kali Windows
+   menyala: buka Command Prompt di folder ini, lalu jalankan
+   perintah:
+       perfomance.exe agent --install
+   Dipasang sebagai file kecil di folder Startup. Mudah dilepas
+   kembali dengan:  perfomance.exe agent --uninstall
+
+PERINTAH LANJUTAN - buka CMD di folder ini
+------------------------------------------
+   perfomance.exe status              Snapshot kondisi PC
+   perfomance.exe watch               Monitor langsung
+   perfomance.exe optimize            Optimasi sekali jalan
+   perfomance.exe agent --status      Cek agent hidup/tidak
+   perfomance.exe report              Laporan semua aksi agent
+   perfomance.exe startup             Daftar aplikasi autostart
+   perfomance.exe help                Bantuan lengkap
+
+KONFIGURASI
+-----------
+Lokasi: %APPDATA%\perfomance\config.toml
+(dibuat otomatis saat pertama kali agent dijalankan).
+Contoh isi ada di file config.example.toml - bisa diedit dengan
+Notepad. Contoh: tambahkan "excel.exe" ke whitelist agar Excel
+tidak pernah disentuh oleh agent.
+
+LOG
+---
+Semua catatan ada di %APPDATA%\perfomance\logs\
+   aksi-YYYY-MM-DD.csv     riwayat aksi optimasi agent
+   metrik-YYYY-MM-DD.csv   catatan CPU dan RAM tiap 30 detik
+
+CATATAN KEAMANAN / ANTIVIRUS
+----------------------------
+Program ini hanya memanggil API resmi Windows dan tidak pernah
+menghentikan proses apa pun. Jika antivirus sempat memperingatkan
+(jarang terjadi untuk program baru), tambahkan pengecualian untuk
+perfomance.exe.
+
+Sumber kode lengkap: https://github.com/b6296475-cpu/PERFOMANCE
