@@ -1,0 +1,36 @@
+name: Build EXE Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Susun paket siap pakai
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path paket | Out-Null
+          Copy-Item target/release/perfomance.exe paket/
+          Copy-Item MONITOR.bat, START_AGENT.bat, STOP_AGENT.bat, silent_agent.vbs, BACA-DULU.txt, config.example.toml paket/
+          foreach ($f in Get-ChildItem "paket\*" -Include *.bat,*.vbs,*.txt) {
+            $c = [IO.File]::ReadAllText($f.FullName).Replace("`r`n", "`n")
+            [IO.File]::WriteAllText($f.FullName, $c.Replace("`n", "`r`n"))
+          }
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PERFOMANCE-windows-x64
+          path: paket/
