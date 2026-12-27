@@ -44,6 +44,28 @@ Dirancang khusus untuk **PC kantor**: membuka banyak aplikasi sekaligus, file be
 
 ---
 
+## Cara Menjalankan — Paket Siap Pakai (tanpa build)
+
+Tidak mau repot build sendiri? Gunakan paket ZIP siap pakai **`PERFOMANCE-windows-x64.zip`** (sudah berisi `perfomance.exe` + semua launcher).
+
+1. **Ekstrak seluruh isi ZIP** ke satu folder permanen, misalnya `C:\Tools\PERFOMANCE\` (jangan dijalankan langsung dari dalam ZIP).
+2. Klik dua kali file sesuai kebutuhan:
+
+| File | Fungsi |
+|---|---|
+| `MONITOR.bat` | **Monitoring PC langsung** — CPU, RAM, disk, network, proses teratas; tampilan diperbarui tiap 2 detik (Ctrl+C untuk berhenti) |
+| `START_AGENT.bat` | **Jalankan agent optimasi otomatis di latar belakang** — jendela tersembunyi via `silent_agent.vbs`, tidak mengganggu pekerjaan |
+| `STOP_AGENT.bat` | Hentikan agent yang berjalan di latar belakang |
+
+3. Agar agent ikut menyala otomatis setiap kali login Windows (cukup sekali), jalankan dari Command Prompt di folder tersebut:
+   ```bat
+   perfomance.exe agent --install
+   ```
+
+> Alternatif: buka tab **Actions** di repo ini → jalankan workflow **Build EXE Windows** → unduh artifact `PERFOMANCE-windows-x64` (EXE + launcher hasil build terbaru).
+
+---
+
 ## Cara Build Menjadi EXE (Windows)
 
 ### 1. Install Rust (sekali saja, ± 3 menit)
