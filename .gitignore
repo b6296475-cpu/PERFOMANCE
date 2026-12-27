@@ -1,0 +1,8 @@
+# Artefak build Rust
+/target
+
+# Log lokal
+logs/
+
+# Arsip
+*.zip

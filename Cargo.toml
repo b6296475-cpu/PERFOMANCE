@@ -1,0 +1,40 @@
+[package]
+name = "perfomance"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "PERFOMANCE - Manajer performa PC: monitoring CLI ringan + agent optimasi otomatis di background"
+license = "MIT"
+authors = ["b6296475-cpu"]
+repository = "https://github.com/b6296475-cpu/PERFOMANCE"
+
+[[bin]]
+name = "perfomance"
+path = "src/main.rs"
+
+[dependencies]
+sysinfo = "=0.30.13"
+chrono = "0.4"
+
+# Dependensi khusus Windows (API prioritas proses, trim RAM, registry, console)
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3.9", features = [
+    "consoleapi",
+    "errhandlingapi",
+    "handleapi",
+    "minwindef",
+    "processenv",
+    "processthreadsapi",
+    "psapi",
+    "winbase",
+    "wincon",
+    "winnt",
+    "winuser",
+] }
+winreg = "0.52"
+
+[profile.release]
+opt-level = "z"      # optimalkan ukuran agar EXE kecil & ringan
+lto = true
+codegen-units = 1
+strip = true

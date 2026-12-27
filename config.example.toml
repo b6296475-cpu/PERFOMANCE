@@ -1,0 +1,48 @@
+# ============================================================
+#  KONFIGURASI PERFOMANCE - Manajer Performa PC
+#  File ini dibuat otomatis. Silakan edit, lalu jalankan ulang
+#  agent agar perubahan berlaku.
+# ============================================================
+
+[monitor]
+# Interval pemantauan agent (milidetik)
+interval_ms = 2000
+# Ambang peringatan CPU total (%)
+cpu_alert = 90
+# Ambang peringatan RAM (%)
+ram_alert = 85
+
+[optimize]
+# Agent melakukan aksi otomatis (prioritas & pembersihan RAM)
+optimize_enabled = true
+# Bersihkan RAM saat pemakaian total melewati ambang ini (%)
+ram_trim_threshold = 80
+# Jumlah proses teratas pemakan RAM yang dibersihkan sekali aksi
+ram_trim_top = 5
+# Turunkan prioritas proses background dengan CPU di atas ini (%).
+# Catatan: persentase dari TOTAL kapasitas CPU;
+# satu core penuh pada CPU 8-core kira-kira 12.5%.
+priority_cpu_threshold = 20
+# Berapa sampel berturut-turut di atas ambang sebelum diturunkan
+priority_hits_needed = 3
+# Proses hanya disentuh bila memakai RAM di atas angka ini (MB)
+min_ram_mb = 200
+# Jeda minimal antara aksi untuk proses yang sama (detik)
+cooldown_sec = 300
+
+[protect]
+# Proses yang TIDAK PERNAH disentuh agent (nama file exe, huruf kecil).
+# Catatan: proses inti Windows selalu dilindungi walau tidak ada di sini.
+whitelist = ["explorer.exe", "winlogon.exe", "csrss.exe", "services.exe", "lsass.exe", "smss.exe", "wininit.exe", "svchost.exe", "dwm.exe", "taskmgr.exe", "system", "registry", "memcompression", "audiodg.exe", "ctfmon.exe", "sihost.exe", "runtimebroker.exe", "fontdrvhost.exe", "conhost.exe", "cmd.exe", "powershell.exe", "pwsh.exe", "searchindexer.exe", "searchapp.exe", "startmenuexperiencehost.exe", "shellexperiencehost.exe", "spoolsv.exe", "msmpeng.exe", "nissrv.exe", "securityhealthservice.exe", "securityhealthsystray.exe", "perfomance.exe", "wscript.exe"]
+
+[startup]
+# Nama item autostart yang otomatis dinonaktifkan agent.
+# Cocokkan dengan nama item (lihat 'perfomance startup') atau nama exe-nya.
+# Contoh: auto_disable = ["OneDrive", "MicrosoftEdgeAutoLaunch_2533608"]
+auto_disable = []
+
+[log]
+# Catat metrik ke CSV setiap N detik
+metrics_every_sec = 30
+# Folder log khusus (kosongkan untuk memakai lokasi default)
+log_dir = ""
